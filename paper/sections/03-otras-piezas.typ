@@ -23,7 +23,7 @@ El intercambio es imposible: sin capturas, cada peón solo avanza dentro de su c
 ]
 
 #remark(title: [Generalización a configuraciones arbitrarias])[
-  Sobre un subconjunto arbitrario de casillas y con posiciones iniciales y finales cualesquiera, cada turno desplaza una pieza a un vértice adyacente vacío del grafo del rey, y el problema es exactamente _colored pebble motion_ con dos colores (_multi-agent path finding_ en robótica). Allí la factibilidad se decide en tiempo lineal (Goraly y Hassin @goraly2010; Fujita et al. @fujita2012), mientras que la optimalidad es NP-hard (Yu y LaValle @yu2013 @yu2015).
+  Sobre un subconjunto arbitrario de casillas y con posiciones iniciales y finales cualesquiera, cada turno desplaza una pieza a un vértice adyacente vacío del grafo del rey, y el problema es exactamente _colored pebble motion_ con dos colores (_multi-agent path finding_ en robótica @yu2013). Allí la factibilidad se decide en tiempo lineal (Goraly y Hassin @goraly2010), mientras que en grafos generales la optimalidad es NP-hard incluso para intercambiar dos colores (Siegel @siegel2026).
 ]
 
 == Damas
@@ -79,5 +79,5 @@ El intercambio es imposible: sin capturas, cada peón solo avanza dentro de su c
 ]
 
 #remark(title: [Enfoque mediante teoría de grafos y complejidad])[
-  Como el caballo es un _leaper_, un movimiento solo exige que la casilla destino esté vacía, y el problema equivale a _colored pebble motion_ sobre el grafo bipartito de saltos $G_N$. Este enfoque se origina en el problema de Guarini (1512) en $3 times 3$, resuelto desplegando el grafo de movimientos en ciclos disjuntos (Dudeney @dudeney1917). Iordan @iordan2019 @iordan2021 modeló variantes en tableros de $3 times n$ y $4 times n$ mediante grafos bipartitos y tripartitos, y presentó software para resolverlas. Para tableros y configuraciones arbitrarias, en cambio, Siegel @siegel2026 demostró que el problema es NP-hard, en consonancia con el caso general de fichas bicolores en grafos @yu2013 @yu2015.
+  Como el caballo es un _leaper_, un movimiento solo exige que la casilla destino esté vacía, y el problema equivale a _colored pebble motion_ sobre el grafo bipartito de saltos $G_N$. Este enfoque se origina en el problema de Guarini (1512) en $3 times 3$, resuelto desplegando el grafo de movimientos en un único ciclo de $8$ casillas, pues la central es inalcanzable (Dudeney @dudeney1917). Iordan @iordan2019 @iordan2021 modeló variantes en tableros de $3 times n$ y $4 times n$ mediante grafos bipartitos y tripartitos, y presentó software para resolverlas. Para tableros y configuraciones arbitrarias, en cambio, Siegel @siegel2026 demostró que el problema es NP-hard, a partir de su resultado para el intercambio de dos colores en grafos bipartitos.
 ]
