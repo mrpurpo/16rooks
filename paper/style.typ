@@ -49,11 +49,9 @@
   affiliation: none,
   date: none,
   abstract: none,
-  draft: false,
   body,
 ) = {
   let running = if short-title != none { short-title } else { title }
-  let draft-tag = text(size: 8.5pt, fill: luma(120), tracking: 0.08em, smallcaps[*Draft*])
 
   set page(
     paper: "a4",
@@ -65,10 +63,8 @@
           columns: (1fr, auto),
           align: (left, right),
           smallcaps(running),
-          if draft [#draft-tag#h(1em)#counter(page).display("1")] else [#counter(page).display("1")],
+          counter(page).display("1"),
         )
-      } else if draft {
-        align(right, draft-tag)
       }
     },
     footer: context {
